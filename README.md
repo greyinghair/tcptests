@@ -2,7 +2,7 @@
 
 [![Python CI](https://github.com/greyinghair/tcptests/actions/workflows/python-lint.yaml/badge.svg?branch=main)](https://github.com/greyinghair/tcptests/actions/workflows/python-lint.yaml)
 
-Current version: **0.0.3** (see [VERSION](./VERSION)). Requires Python 3.10 or newer.
+See [GitHub releases](https://github.com/greyinghair/tcptests/releases) for the current version. Requires Python 3.10 or newer.
 
 Long Lived Connections (LLC) & Short Lived connections (SLC)
 
@@ -117,7 +117,8 @@ CI checks Python 3.10 and 3.14, including socket echo tests and a stubbed AWS
 metric test. It audits the runtime dependencies weekly and on each pull request.
 Dependabot checks Python dependencies and GitHub Actions weekly.
 
-To publish a release, update `VERSION` and the version above in a pull request.
-After the change reaches `main` and Python CI passes, the release workflow
-creates the matching tag and GitHub release at the tested commit. Existing
-versions are left in place.
+After changes reach `main` and Python CI passes, the release workflow creates
+a UTC calendar version (for example, `v2026.12.29`, then `v2026.12.29.2`
+for another release on that date) at the exact tested commit. Rerunning CI for
+an already tagged commit reuses its tag. Existing releases and tags are left
+in place; historical pre-calendar commits are not automatically re-released.
